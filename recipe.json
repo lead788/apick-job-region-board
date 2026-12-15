@@ -1,0 +1,63 @@
+{
+  "id": "apick-job-region-board",
+  "bin": "job-region-board",
+  "title": "채용공고 지역별 현황",
+  "description": "키워드 채용공고를 지역별로 세어 어느 지역에서 많이 뽑는지 봅니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "count",
+      "help": "개수",
+      "default": "20"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/job_postings",
+      "params": {
+        "keyword": "{input}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "공고",
+      "path": [
+        "title"
+      ],
+      "fmt": "cut:50"
+    },
+    {
+      "name": "회사",
+      "path": [
+        "company"
+      ]
+    },
+    {
+      "name": "지역",
+      "path": [
+        "location"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "postings",
+      "items",
+      "results"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "지역",
+      "title": "지역별"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "데이터 엔지니어"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/job_postings": {
+      "postings": [
+        {
+          "title": "데이터 엔지니어 경력",
+          "company": "예시주식회사",
+          "location": "서울",
+          "deadline": "2026-12-20",
+          "link": "https://jobs.example.com/1"
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "공고": "데이터 엔지니어 경력",
+    "회사": "예시주식회사"
+  },
+  "expectedRows": [
+    {
+      "입력값": "데이터 엔지니어",
+      "공고": "데이터 엔지니어 경력",
+      "회사": "예시주식회사",
+      "지역": "서울",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/job_postings"
+  ],
+  "expectedFirstParams": {
+    "keyword": "데이터 엔지니어",
+    "limit": "20"
+  }
+}
